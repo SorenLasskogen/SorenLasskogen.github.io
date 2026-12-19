@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sphere of Emergence — Søren Lasskogen</title>
+  <meta name="description" content="A hand-held capacitive sphere for steering a self-sustaining generative system of light and sound.">
+  <meta name="theme-color" content="#0F0F0F">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Søren Lasskogen</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="case-intro container">
+      <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <p class="eyebrow" style="margin-top:48px">Tangible interface · 2026</p>
+      <h1>Sphere of Emergence</h1>
+      <p class="lede">A hand-held capacitive sphere for steering a self-sustaining system of light and sound — designed for influence, not control.</p>
+      <ul class="tags" aria-label="Tools used">
+        <li>ESP32</li><li>Capacitive sensing</li><li>TouchDesigner</li><li>GLSL</li><li>Max</li><li>3D printing</li>
+      </ul>
+    </section>
+
+    <div class="container">
+      <figure class="case-hero">
+        <img src="../assets/img/sphere-growth.jpg" alt="A dense, glowing web of thin white lines branching out from a bright centre on a black background." width="1600" height="896">
+      </figure>
+
+      <dl class="facts">
+        <div><dt>Context</dt><dd>Course project, Wearable and Mobile Computing, Medialogy</dd></div>
+        <div><dt>Timeline</dt><dd>Autumn 2026</dd></div>
+        <div><dt>Team</dt><dd>Solo project</dd></div>
+        <div><dt>Built with</dt><dd>M5Stamp S3 (ESP32-S3), MPR121 capacitive sensor, LSM9DS1 IMU, ESP-NOW, TouchDesigner POPs, GLSL, Max, JavaScript, 3D printing</dd></div>
+      </dl>
+    </div>
+
+    <article class="case-body container narrow">
+      <h2>The problem</h2>
+      <p>Generative systems can grow structures no one drew by hand — branching, swarming, forming webs from simple local rules. But on a screen they are usually something you watch, not something you live with. The usual interfaces don’t help: a camera keeps the system at arm’s length, and sliders invite precise control, which works against the open, self-organising nature of emergence.</p>
+      <p>I wanted <strong>an object you can hold, with a clear spatial link between your hand and the growth, that still leaves the system free to behave on its own.</strong></p>
+
+      <h2>My role</h2>
+      <p>A solo project. I designed the concept and the system, modelled and 3D-printed the shell, built the electronics and firmware, tuned the TouchDesigner and Max patches, and carried out the evaluation.</p>
+
+      <h2>How I built it</h2>
+      <figure class="figure figure--pair">
+        <div class="figure__grid">
+          <img src="../assets/img/sphere-closed.jpg" alt="A black 3D-printed sphere with round copper electrode pads on its upper half." loading="lazy" width="1600" height="1203">
+          <img src="../assets/img/sphere-open.jpg" alt="The sphere opened into two halves, showing wiring from each electrode bolt down to the electronics and battery." loading="lazy" width="1600" height="1203">
+        </div>
+        <figcaption>The prototype: 12 copper electrodes on the upper dome, with the electronics and battery inside.</figcaption>
+      </figure>
+
+      <h3>The sphere</h3>
+      <p>A 140 mm PLA sphere, printed in two halves that screw together on threaded inserts. Twelve copper-foil electrodes on the upper dome are each wired through a bolt to an MPR121 capacitive sensor, which reads both touch and the nearness of a hand. An LSM9DS1 IMU measures rotation and movement. An ESP32-S3 broadcasts the readings wirelessly over ESP-NOW to a receiver plugged into the computer, powered by a rechargeable battery in the lower half.</p>
+      <h3>Hand to direction</h3>
+      <p>Each electrode is assigned a direction in virtual space, spread out like the faces of a dodecahedron. Every frame, the twelve directions are combined into one pull, weighted by how close a hand is to each electrode. A hand near one side bends the growth that way; two hands on opposite sides cancel out.</p>
+      <h3>The growth</h3>
+      <p>The visuals run on the GPU with TouchDesigner’s POPs. Up to 900 particles move, split every 60 frames, and are reborn when they drift too far out, so the system never dies or resets on its own. A GLSL compute shader gives every new particle a stable id, and fading five-second trails turn their paths into an ever-changing web. Rotating the sphere orbits the camera; shaking it resets the growth to a single seed.</p>
+      <h3>The sound</h3>
+      <p>Up to 32 particles are streamed over OSC to Max, where a JavaScript allocator gives each one its own FM voice for as long as it lives. Position becomes sound: left–right is panning, height is pitch on a pentatonic scale, depth is timbre and distance from the centre is loudness. Every split triggers a sub-bass hit, and rotating the sphere bends the whole chord up to two octaves.</p>
+
+      <figure class="figure">
+        <img src="../assets/img/sphere-curves.jpg" alt="White particle trails curving and swooping across a black screen in circular arcs." loading="lazy" width="1600" height="899">
+        <figcaption>Moving hands make the growth curve and swoop instead of running straight.</figcaption>
+      </figure>
+
+      <h2>Outcome</h2>
+      <div class="stat-row">
+        <div class="stat"><b>12</b><span>Capacitive electrodes</span></div>
+        <div class="stat"><b>900</b><span>Particles on the GPU</span></div>
+        <div class="stat"><b>32</b><span>Polyphonic FM voices</span></div>
+      </div>
+      <p>I evaluated the system by demonstration, through three documented scenarios. Left alone, it grew from a single seed to a screen-filling web within 40 seconds and kept renewing itself without collapsing. One hand made the growth straighter and more directed; moving hands made it curve and swoop — the hand changed the character of the growth without dictating its shape.</p>
+      <p>Rotation was the clearest input, legible in both image and sound. The spatial link between electrodes and growth held only while the sphere was still: turning it also turned the camera, so I quickly lost track of which side pulled which way. And because the voices follow the particles rather than the hand, the electrodes’ effect on the sound was weak and delayed.</p>
+      <blockquote>
+        Inputs in an emergent system need a direct response of their own, and must not change each other’s frame of reference.
+        <footer>— Main lesson from the project</footer>
+      </blockquote>
+      <p>Next steps would be electrodes covering the whole sphere, a mapping that compensates for the sphere’s orientation, a direct sound for each electrode, and a study with first-time users.</p>
+      <p class="todo">Add anything else you learned.</p>
+
+      <h2>Video</h2>
+      <!-- Upload the showcase video to YouTube or Vimeo, then replace the placeholder below with e.g.:
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Sphere of Emergence video" allow="fullscreen" loading="lazy"></iframe></div>
+      -->
+      <div class="video-frame video-frame--placeholder">
+        <p>Video placeholder — upload the showcase video to YouTube or Vimeo and embed it here.</p>
+      </div>
+
+      <h2>Links</h2>
+      <div class="case-links">
+        <a class="btn" href="../assets/reports/sphere-of-emergence-report.pdf" target="_blank" rel="noopener">Paper (PDF) <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="#" aria-disabled="true">Video — coming soon</a>
+      </div>
+    </article>
+
+    <div class="container">
+      <nav class="next-project" aria-label="Next project">
+        <a href="spellbound.html">
+          <p class="eyebrow">Next project</p>
+          <strong>SpellBound &amp; the O.R.B.S. <span aria-hidden="true">→</span></strong>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span data-year>2026</span> Søren Lasskogen</span>
+      <a href="mailto:sorenlasskogen@gmail.com">sorenlasskogen@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

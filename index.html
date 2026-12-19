@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Søren Lasskogen — Medialogy graduate</title>
-  <meta name="description" content="Portfolio of Søren Lasskogen, Medialogy graduate from Aalborg University Copenhagen — interactive installations, tangible interfaces and VR.">
+  <title>Søren Lasskogen — Creative technologist</title>
+  <meta name="description" content="Portfolio of Søren Lasskogen, creative technologist and Medialogy master’s student at Aalborg University Copenhagen — interactive installations, tangible interfaces and VR.">
   <meta name="theme-color" content="#0F0F0F">
-  <meta property="og:title" content="Søren Lasskogen — Medialogy graduate">
+  <meta property="og:title" content="Søren Lasskogen — Creative technologist">
   <meta property="og:description" content="Interactive installations, tangible interfaces and VR.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -34,8 +34,8 @@
     <section class="hero container" aria-label="Introduction">
       <p class="eyebrow">Portfolio <span class="accent">/</span> 2026</p>
       <h1 class="hero__name">Søren<br>Lasskogen</h1>
-      <p class="hero__title">Medialogy graduate — interactive installations, tangible interfaces &amp; VR.</p>
-      <p class="hero__sub">BSc Medialogy, Aalborg University Copenhagen</p>
+      <p class="hero__title">Creative technologist — interactive installations, tangible interfaces &amp; VR.</p>
+      <p class="hero__sub">Medialogy master’s student, Aalborg University Copenhagen</p>
       <nav class="hero__links" aria-label="Sections">
         <a href="#projects">Projects <span aria-hidden="true">↓</span></a>
         <a href="#about">About <span aria-hidden="true">↓</span></a>
@@ -50,13 +50,48 @@
     <section id="projects" class="projects container" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title">Selected projects</h2>
-        <span class="eyebrow">04 projects</span>
       </div>
+
+      <!-- Echo Field -->
+      <article class="project">
+        <div class="project__info reveal">
+          <p class="eyebrow">Interactive installation · Team of 5 · 2026</p>
+          <h3 class="project__title"><a href="projects/echo-field.html">Echo Field</a></h3>
+          <p class="project__desc">An installation that listens to the cellular traffic of visitors’ phones. A custom antenna picks up LTE bursts, a small neural network learns the room’s patterns live, and its output drives a particle world and a five-speaker soundscape — which in turn shape how it learns.</p>
+          <ul class="tags" aria-label="Tools used">
+            <li>ESP32</li><li>Python</li><li>Machine learning</li><li>Max</li><li>TouchDesigner</li><li>PCB design</li>
+          </ul>
+          <a class="text-link" href="projects/echo-field.html">View project <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="project__media reveal">
+          <a class="wide" href="projects/echo-field.html" tabindex="-1" aria-hidden="true"><img src="assets/img/echo-room.jpg" alt="" loading="lazy" width="1600" height="900"></a>
+          <a class="half" href="projects/echo-field.html" tabindex="-1" aria-hidden="true"><img src="assets/img/echo-wide.jpg" alt="" loading="lazy" width="1600" height="900"></a>
+          <a class="half" href="projects/echo-field.html" tabindex="-1" aria-hidden="true"><img src="assets/img/echo-silhouette.jpg" alt="" loading="lazy" width="1600" height="692"></a>
+        </div>
+      </article>
+
+      <!-- Sphere of Emergence -->
+      <article class="project">
+        <div class="project__info reveal">
+          <p class="eyebrow">Tangible interface · <span class="accent">Solo project</span> · 2026</p>
+          <h3 class="project__title"><a href="projects/sphere-of-emergence.html">Sphere of Emergence</a></h3>
+          <p class="project__desc">A hand-held 3D-printed sphere with twelve capacitive electrodes that steers an ever-growing web of particles and sound. Bring a hand near one side and the growth leans that way; turn it to orbit the view and bend the chord; shake it to start over.</p>
+          <ul class="tags" aria-label="Tools used">
+            <li>ESP32</li><li>Capacitive sensing</li><li>TouchDesigner</li><li>GLSL</li><li>Max</li><li>3D printing</li>
+          </ul>
+          <a class="text-link" href="projects/sphere-of-emergence.html">View project <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="project__media reveal">
+          <a class="wide" href="projects/sphere-of-emergence.html" tabindex="-1" aria-hidden="true"><img src="assets/img/sphere-growth.jpg" alt="" loading="lazy" width="1600" height="896"></a>
+          <a class="half" href="projects/sphere-of-emergence.html" tabindex="-1" aria-hidden="true"><img src="assets/img/sphere-closed.jpg" alt="" loading="lazy" width="1600" height="1203"></a>
+          <a class="half" href="projects/sphere-of-emergence.html" tabindex="-1" aria-hidden="true"><img src="assets/img/sphere-open.jpg" alt="" loading="lazy" width="1600" height="1203"></a>
+        </div>
+      </article>
 
       <!-- Project 01 -->
       <article class="project">
         <div class="project__info reveal">
-          <p class="eyebrow"><span class="accent">01</span> — Bachelor thesis · 2026</p>
+          <p class="eyebrow">Bachelor thesis · Team of 6 · 2026</p>
           <h3 class="project__title"><a href="projects/spellbound.html">SpellBound &amp; the O.R.B.S.</a></h3>
           <p class="project__desc">Two custom 3D-printed controllers and a co-op game built around them. To cast a spell, both players have to twist their orb to the right symbols and press it together — neither can win alone. The thesis tested whether tangible interfaces like these make people collaborate more than ordinary gamepads.</p>
           <ul class="tags" aria-label="Tools used">
@@ -74,7 +109,7 @@
       <!-- Project 02 -->
       <article class="project">
         <div class="project__info reveal">
-          <p class="eyebrow"><span class="accent">02</span> — Virtual reality · 2025</p>
+          <p class="eyebrow">Virtual reality · Team of 6 · 2025</p>
           <h3 class="project__title"><a href="projects/tacet-vr.html">TACET VR</a></h3>
           <p class="project__desc">An immersive VR extension of TACET, a short film by director Ahmed El Kholy, made in close collaboration with him. Instead of watching the story from the outside, you step into the protagonist’s world through environmental storytelling, spatial audio and cinematic lighting.</p>
           <ul class="tags" aria-label="Tools used">
@@ -92,7 +127,7 @@
       <!-- Project 03 -->
       <article class="project">
         <div class="project__info reveal">
-          <p class="eyebrow"><span class="accent">03</span> — Interactive installation · 2025</p>
+          <p class="eyebrow">Interactive installation · Team of 3 · 2025</p>
           <h3 class="project__title"><a href="projects/walking-on-water.html">Walking on Water</a></h3>
           <p class="project__desc">An interactive floor projection that follows you. A ceiling camera tracks your position with a YOLO model, a bubble of light moves under your feet, and where you stand reshapes an underwater soundscape. Clap or shout, and the water pulses.</p>
           <ul class="tags" aria-label="Tools used">
@@ -109,7 +144,7 @@
       <!-- Project 04 -->
       <article class="project">
         <div class="project__info reveal">
-          <p class="eyebrow"><span class="accent">04</span> — Interactive sound · 2025</p>
+          <p class="eyebrow">Interactive sound · Team of 6 · 2025</p>
           <h3 class="project__title"><a href="projects/ipasif.html">IPASIF</a></h3>
           <p class="project__desc">A modular, wireless framework that helps artists build interactive sound installations. Sensors on ESP32 boards stream data into Pure Data for sound and TouchDesigner for visuals — so a thrown ball, a turned box or a slider can play the room.</p>
           <ul class="tags" aria-label="Tools used">
@@ -133,10 +168,8 @@
       <div class="about__row reveal">
         <h3>Bio</h3>
         <div>
-          <!-- Add your bio here (3–5 sentences), then delete the to-do line below. Example:
-          <p class="about__bio">I’m a Medialogy graduate who builds things people can touch, walk on and step into …</p>
-          -->
-          <p class="todo">Write a short bio (3–5 sentences): who you are, what you like to build, and what you’re looking for next.</p>
+          <p class="about__bio">I have a bachelor’s degree in Medialogy from Aalborg University Copenhagen, where I’m now doing my master’s. I build interactive experiences — installations, tangible interfaces and audiovisual systems that people can touch, walk through or step into.</p>
+          <p class="about__bio">Much of my work lives in TouchDesigner, where I create real-time visuals that react to sensors, cameras and machine learning, often paired with sound in Max and custom hardware built on ESP32. I’m drawn to work that feels alive: where the audience doesn’t just watch, but shapes what happens next.</p>
         </div>
       </div>
 
@@ -161,13 +194,13 @@
           <div>
             <h4>Tools &amp; frameworks</h4>
             <ul>
-              <li>TouchDesigner</li><li>Unity</li><li>Blender</li><li>Photoshop</li><li>Figma</li><li>Git</li>
+              <li>TouchDesigner</li><li>Unity</li><li>Blender</li><li>Autodesk Fusion</li><li>Photoshop</li><li>Figma</li><li>Git</li>
             </ul>
           </div>
           <div>
             <h4>Other</h4>
             <ul>
-              <li>Visual art</li><li>Installation art</li><li>3D art</li><li>Embedded systems development</li><li>Software development</li><li>UX research</li><li>Data analysis</li><li>Project management</li>
+              <li>Visual art</li><li>Installation art</li><li>3D art</li><li>CAD modelling</li><li>Embedded systems development</li><li>Software development</li><li>UX research</li><li>Data analysis</li><li>Project management</li>
             </ul>
           </div>
         </div>
@@ -182,9 +215,8 @@
       <p class="contact__lead">Have a project, a role or just a question? The quickest way to reach me is email.</p>
       <a class="contact__email" href="mailto:sorenlasskogen@gmail.com">sorenlasskogen@gmail.com</a>
       <div class="contact__links">
-        <!-- Replace YOUR-HANDLE / YOUR-USERNAME with your real profile links -->
-        <a class="btn btn--ghost" href="https://www.linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="btn btn--ghost" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/s%C3%B8ren-lasskogen-18567a457/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost" href="https://github.com/SorenLasskogen" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>

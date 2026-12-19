@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Echo Field — Søren Lasskogen</title>
+  <meta name="description" content="An interactive installation where a live-learning autoencoder turns the LTE traffic of visitors' phones into light and sound.">
+  <meta name="theme-color" content="#0F0F0F">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Søren Lasskogen</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="case-intro container">
+      <a class="back-link" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+      <p class="eyebrow" style="margin-top:48px">Interactive installation · 2026</p>
+      <h1>Echo Field</h1>
+      <p class="lede">Making the invisible visible: an installation that turns the cellular traffic of visitors’ phones into light and sound, through a machine learning model that learns the room live.</p>
+      <ul class="tags" aria-label="Tools used">
+        <li>ESP32</li><li>Python</li><li>Machine learning</li><li>Max</li><li>TouchDesigner</li><li>PCB design</li>
+      </ul>
+    </section>
+
+    <div class="container">
+      <figure class="case-hero">
+        <img src="../assets/img/echo-room.jpg" alt="A dark room wrapped in projected white lines and nodes, with the antenna standing in the middle." width="1600" height="900">
+      </figure>
+
+      <dl class="facts">
+        <div><dt>Context</dt><dd>7th-semester project, Medialogy — Adaptive Media Systems</dd></div>
+        <div><dt>Timeline</dt><dd>Autumn 2026</dd></div>
+        <div><dt>Team</dt><dd>5 people</dd></div>
+        <div><dt>Built with</dt><dd>Custom PCB antenna, M5Stamp S3 (ESP32-S3), ESP-NOW, Python autoencoder, OSC, Max, TouchDesigner, GLSL, NDI</dd></div>
+        <div><dt>Output</dt><dd>Projection on three walls and a 5-speaker array</dd></div>
+      </dl>
+    </div>
+
+    <article class="case-body container narrow">
+      <h2>The problem</h2>
+      <p>Our phones constantly exchange signals with the cellular network — every app we open sends short bursts of data back to the nearest mast. Exhibition spaces are full of these data streams, yet the people producing them can’t see, hear or otherwise grasp them.</p>
+      <p>We asked: <strong>what if an emergent audiovisual installation were driven by a machine learning model trained on visitors’ own LTE signals — and how would people experience that kind of interaction?</strong></p>
+
+      <h2>My role</h2>
+      <p>One of five in the project group. I mainly worked on the visuals in TouchDesigner: building the particle system and its look, and mapping the interaction — deciding how the antenna’s RF features and the machine learning model’s output move, grow and change the image as visitors use their phones.</p>
+
+      <h2>How we built it</h2>
+      <p>Echo Field is a loop of four parts: an antenna, two ESP32 boards, a live-learning neural network, and sound and visuals that feed back into how the network learns.</p>
+
+      <figure class="figure">
+        <img src="../assets/img/echo-loop.jpg" alt="Diagram of the feedback loop between participants, the antenna, machine learning, TouchDesigner and Max/MSP." loading="lazy" width="1200" height="860">
+        <figcaption>The system loop: participants, antenna, machine learning, Max and TouchDesigner all affect each other.</figcaption>
+      </figure>
+
+      <h3>Antenna</h3>
+      <p>A custom PCB splits the incoming radio spectrum into low and high bands with a diplexer, then passes it through Wilkinson splitters and SAW filters tuned to the Danish LTE uplink bands — the signals phones send <em>to</em> the mast. After about 24 dB of amplification, a logarithmic power detector turns the RF power of each band into a voltage.</p>
+      <h3>Sensing</h3>
+      <p>An M5Stamp S3 reads the six bands at 10 samples per millisecond, writing straight to memory with DMA so it can catch every LTE radio frame. Every 20 ms it computes features such as peak level, burst starts, duty cycle and gaps between bursts, and sends them over ESP-NOW to a receiver ESP32 on the host computer.</p>
+      <h3>Machine learning</h3>
+      <p>A small autoencoder in Python compresses the six RF features into three latent values (x, y, z) and tries to rebuild the original input. It isn’t trained beforehand: it starts from random weights every time and learns what’s normal for the room while visitors are present, sampling from a buffer of the last 30,000 readings. The latent values and the current loss go to Max and TouchDesigner over OSC.</p>
+      <h3>Sound, visuals and feedback</h3>
+      <p>In Max, a granulator, drums and FM bells are mixed to a five-speaker array. In TouchDesigner, a noise-driven particle system is pulled around by GLSL shader attractors and post-processed with blob tracking, colour grading and bloom. The output then feeds back: Max turns the overall loudness into <strong>Plasticity</strong>, which sets how fast the model learns, and TouchDesigner turns large visual changes into <strong>Shock</strong>, which partly scrambles its weights.</p>
+
+      <figure class="figure figure--pair">
+        <div class="figure__grid">
+          <img src="../assets/img/echo-wide.jpg" alt="The installation room with a long projected band of texture across the walls and the antenna on a stand." loading="lazy" width="1600" height="900">
+          <img src="../assets/img/echo-silhouette.jpg" alt="A visitor in silhouette in front of the projected texture, next to the antenna." loading="lazy" width="1600" height="692">
+        </div>
+        <figcaption>The room settles when phones go quiet, and expands when visitors use them.</figcaption>
+      </figure>
+
+      <h2>Outcome</h2>
+      <p>After four pilot tests, 12 participants experienced Echo Field in groups of three. We combined video observation, video-cued recall and structured interviews, analysed with thematic coding and triangulated across the three sources. Two 10-minute recordings of live LTE data were also replayed to test how the model learned.</p>
+      <div class="stat-row">
+        <div class="stat"><b>12</b><span>Participants in the final study</span></div>
+        <div class="stat"><b>1.0 → 0.03</b><span>Relative loss over a 10-minute recording</span></div>
+        <div class="stat"><b>20 ms</b><span>Between each RF feature update</span></div>
+      </div>
+      <p>Participants used their phones as instructed, but also explored in ways we hadn’t designed for: moving around the room, waving their phones and changing their distance to the antenna. Many were unsure what the output meant and who had caused it — likely because of the autoencoder’s opaque behaviour and the limited input mappings.</p>
+      <p>The telemetry showed that the model kept learning throughout, and that Plasticity decided how quickly it recovered from a Shock. Low inter-rater reliability meant we couldn’t answer with certainty how people experience emergent interaction; applying Seevinck’s coding scheme to the data we already collected is the next step.</p>
+
+      <figure class="figure">
+        <img src="../assets/img/echo-learning-chart.jpg" alt="Three line charts over ten minutes: reconstruction error, relative training loss falling from 1 towards 0, and the three latent values." loading="lazy" width="1400" height="1089">
+        <figcaption>Telemetry from a 10-minute recording: the model keeps learning, and its relative loss falls towards zero.</figcaption>
+      </figure>
+      <p class="todo">Add one or two things you learned.</p>
+
+      <h2>Video</h2>
+      <!-- Upload the AV production to YouTube or Vimeo, then replace the placeholder below with e.g.:
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Echo Field video" allow="fullscreen" loading="lazy"></iframe></div>
+      -->
+      <div class="video-frame video-frame--placeholder">
+        <p>Video placeholder — upload the AV production to YouTube or Vimeo and embed it here.</p>
+      </div>
+
+      <h2>Links</h2>
+      <div class="case-links">
+        <a class="btn" href="https://github.com/JacobVigsoe/MED7_AdaptiveMediasystems" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="../assets/reports/echo-field-paper.pdf" target="_blank" rel="noopener">Paper (PDF) <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="#" aria-disabled="true">Video — coming soon</a>
+      </div>
+    </article>
+
+    <div class="container">
+      <nav class="next-project" aria-label="Next project">
+        <a href="sphere-of-emergence.html">
+          <p class="eyebrow">Next project</p>
+          <strong>Sphere of Emergence <span aria-hidden="true">→</span></strong>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span data-year>2026</span> Søren Lasskogen</span>
+      <a href="mailto:sorenlasskogen@gmail.com">sorenlasskogen@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
